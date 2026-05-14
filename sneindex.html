@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"content="Shahin Nisho’s Excellent Shop BD">
     <title>Shahin Nisho’s Excellent Shop BD</title>
-    <link rel="stylesheet" href="snstyle.css">
-    <link rel="stylesheet" href="script.js">
+    <link rel="stylesheet" href="snestyle.css">
+    <script src="snescript.js"></script>
     <link rel="shortcut icon" type=" " href="logu/sn logu.png">
     <!-- front qwesome link -->
 
@@ -19,19 +19,29 @@
 <body>
     
     <header>
-    <nav class="top-navigation">
-        <div class="content-wrapper">
-            <ul>
-                <li><a href="#">Save More on App</a></li>
-                <li><a href="#">Become a Seller</a></li>
-                <li><a href="#">Help & Support</a></li>
-                <li><a href="http://127.0.0.1:5500/login2.html">Login</a></li>
-                <li><a href="http://127.0.0.1:5500/login2.html">Sign Up </a></li>
-                <li><a href="#">ভাষা</a></li>
-            </ul>
-        </div>
-    </nav>
-
+        <nav class="top-navigation">
+            <div class="content-wrapper">
+                <ul>
+                    <!-- সব আইটেমে data-key যোগ করা হয়েছে যাতে এগুলোও অনুবাদ হয় -->
+                    <li><a href="#" data-key="nav_app">Save More on App</a></li>
+                    <li><a href="#" data-key="nav_seller">Become a Seller</a></li>
+                    <li><a href="#" data-key="nav_support">Help & Support</a></li>
+                    <li><a href="#" data-key="nav_login">Login</a></li>
+                    <li><a href="#" data-key="nav_signup">Sign Up</a></li>
+                    
+                    <!-- ভাষা ড্রপডাউন মেনু -->
+                    <li class="lang-dropdown">
+                        <a href="javascript:void(0)" id="selected-lang">
+                            <i class="fas fa-globe"></i> ভাষা <i class="fas fa-chevron-down" style="font-size: 10px;"></i>
+                        </a>
+                        <div class="dropdown-content">
+                            <span onclick="changeLanguage('bn')">বাংলা</span>
+                            <span onclick="changeLanguage('en')">English</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav
     <div class="logu-search-cart">
         <div class="content-wrapper main-header">
             <a href="snindex.html" class="logo-link">
@@ -172,8 +182,11 @@
 <div class="products ">
 
     <article class="product-card">
-   <img src="on sale nao. products image/samsungS24Ultra-1.png" alt="">
-
+   
+        <a href=" http://127.0.0.1:5500/SN%20Excellent%20Shop%20BD/bakender%20kaj/bakend.html ">
+            <img src="on sale nao. products image/samsungS24Ultra-1.png" alt="" >
+        </a>
+    
 
         <div class="product-info 1">
             <p>Galaxy S24 Ultra 5G</p>
@@ -186,9 +199,9 @@
 
     </article>
 
-
-    <article class="product-card">
-        <img src="on sale nao. products image/iphone 16 PRO MAX-1.jpg" alt="">
+ 
+    <article class="product-card " onclick="openProduct() ">
+        <img src="on sale nao. products image/iphone 16 PRO MAX-1.jpg " alt="">
      
      
              <div class="product-info 2">

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedside Rechargeable Fan - Details</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="fan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="fan.js"></script>
+    
+    
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <div class="product-container">
+        <!-- Image Section -->
+        <div class="image-gallery">
+            <div class="main-img-container" id="zoom-box">
+                <!-- ১ নম্বর ইমেজ ডিফল্ট হিসেবে থাকবে -->
+                <img src="fan img/fan 1.webp" id="current-view" alt="Product Image"    id="current-view" >
+            
+            </div>
+
+
+            
+            <div class="thumbnail-wrapper">
+                  <button class="nav-btn" onclick="slideThumbs(-80)">
+                          <i class="fas fa-chevron-left"></i>
+                    </button>
+                <div class="thumb-list" id="thumb-container">
+                    <!-- আপনার দেওয়া ৭টি ইমেজের লিস্ট -->
+                    <img src="fan img/fan 1.webp" class="active" onmouseover="setView(this)">
+                    <img src="fan img/fan 2.webp" onmouseover="setView(this)" id="zoomImage">
+                    <img src="fan img/fan 3.webp" onmouseover="setView(this)" id="zoomImage">
+                    <img src="fan img/fan 4.webp" onmouseover="setView(this)" id="zoomImage">
+                    <img src="fan img/fan 5.webp" onmouseover="setView(this)" id="zoomImage">
+                    <img src="fan img/fan 6.webp" onmouseover="setView(this)" id="zoomImage">
+                    <img src="fan img/fan 7.webp" onmouseover="setView(this)" id="zoomImage">
+                
+                   
+                </div>
+
+
+
+                
+                <button class="nav-btn" onclick="slideThumbs(80)">
+                      <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="product-details">
+            <h1 class="product-title">Desktop Rechargeable Table Fan with Adjustable Height</h1>
+            
+            <div class="rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+
+                <span>45 Ratings</span>
+            </div>
+
+            <p class="brand-info">Brand:
+                 <span>Chinese Goods</span> 
+                 | <span>More Cooling Items</span>
+                
+            </p>
+
+            <div class="price-container">
+                    <p class="current-price">৳ 950</p>
+                    <p><span class="old-price">৳ 1,400</span>
+                     <span class="discount">-32%</span>
+                    </p>
+            </div>
+
+            <div class="options-section">
+                    <span class="option-label">Color Family: <b>Pink/White</b>
+                
+                    </span>
+                   <div class="color-options">
+                       <button class="color-btn active">Pink</button>
+                       <button class="color-btn">White</button>
+                    </div>
+
+                <span class="option-label">Quantity</span>
+                    <div class="qty-control">
+                         <button onclick="updateQty(-1)">-</button>
+                         <input type="text" id="quantity" value="1" readonly>
+                           <button onclick="updateQty(1)">+</button>
+                    </div>
+            </div>
+
+            <div class="action-btns">
+                <button class="btn-buy">Buy Now</button>
+                <button class="btn-cart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+    </script>
+</body>
+</html>

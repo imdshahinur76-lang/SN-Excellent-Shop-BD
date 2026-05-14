@@ -7,6 +7,7 @@
     font-family: 'Roboto', Arial, sans-serif;
 }
 
+
 header {
     background-color: #f85606;
     height:140px;     
@@ -14,6 +15,10 @@ header {
     /* এটি নিশ্চিত করবে পেজ ছোট করলেও হেডার ১২০০ পিক্সেলের নিচে নামবে না */
     min-width: 1200px; 
     padding-right: 260px; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    padding-right: 260px;
 }
 
 /* কন্টেন্টকে মাঝখানে এবং একটি নির্দিষ্ট মাপে রাখার জন্য */
@@ -37,6 +42,7 @@ header {
     list-style: none;         /* এটি ডট বা বুলেট পয়েন্ট মুছে ফেলবে */
     justify-content: flex-start;
     padding-left: 605px;
+    
 }
 
 .top-navigation li {
@@ -48,7 +54,50 @@ header {
 .top-navigation a {
     color: white;
     font-size: 17px;
+    text-decoration: none;
 }
+
+/* ড্রপডাউন কন্টেইনার */
+.lang-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* ড্রপডাউন বক্স (যা মাউস রাখলে আসবে) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+    z-index: 1000;
+    top: 100%;
+    right: 0;
+    border-radius: 4px;
+    
+}
+
+/* ড্রপডাউন অপশনগুলো */
+.dropdown-content span {
+    color: #333;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+
+
+/* মাউস রাখলে ড্রপডাউন দেখাবে */
+.lang-dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+
+
 
 /* --- ৩. মেইন হেডার (লোগো, সার্চ, কার্ট) --- */
 .logu-search-cart {
@@ -109,9 +158,8 @@ header {
 /*  slide section */
 
 
-/* ৫ নম্বর ম্যাপ: ফুল স্ক্রিন কন্টেইনার (১৮৯০ x ৩৪৪) */
 
-/* রিসেট এবং বেসিক স্টাইল */
+
 * {
     margin: 0;
     padding: 0;
@@ -144,12 +192,12 @@ header {
     height: 344px;
     flex: 1; 
     height: 100%; 
-    
     border-radius: 8px;
-    
     position: relative;
     overflow: hidden;
     border-radius: 4px;
+    display: inline-block;
+
 }
 
 .slides {
@@ -195,7 +243,31 @@ input[type="radio"] { display: none; }
     cursor: pointer;
     border-radius: 50%;
     font-size: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    opacity: 0; 
+    visibility: hidden;
+    transition: all 0.3s ease
+
 }
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+
+.slider-container:hover .prev, 
+.slider-container:hover .next {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* বাটনের ওপর আলাদাভাবে মাউস নিলে যদি রঙ আরও গাঢ় করতে চান */
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.8);
+}
+
 
 .dots-container {
     position: absolute;
@@ -325,28 +397,44 @@ input[type="radio"] { display: none; }
 
 /* --- ৪. প্রোডাক্ট সেকশন (Flash Sale) --- */
 
+body {
+    background-color: #f4f4f6; /* হালকা ব্যাকগ্রাউন্ড */
+}
+
+.all-products-container {
+    max-width: 1650px;
+    margin: auto;
+}
+
+
 .products {
     font-size: 20px;
     text-align: center;
-   
     flex-wrap:wrap ;
+
+
 }
 
 
 
 .products-container {
-    width: 1650px;
+ width: 1650px;
     margin: auto;
+
 }
+
 
 .products-container h4 {
     text-transform: uppercase;
     color: #444;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
     font-size: 25px;
+    text-align: bottom;
+
 }
 
 .product-top p {
+  
     color: #f57224; 
     font-weight: bold;
     text-transform: capitalize;
@@ -377,7 +465,11 @@ input[type="radio"] { display: none; }
     display: flex;
     background-color: #fff;
     justify-content: center;
-    
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); 
+    gap:10px
+
 }
 
 .product-card img {
@@ -388,14 +480,6 @@ height: 188px;
 
 .product-info {
 padding: 5px;
-
-}
-
-.product-info p {
-display: -webkit-box;
--webkit-box-orient: vertical;
--webkit-line-clamp: 2;
-overflow: hidden;
 
 }
 
@@ -410,17 +494,25 @@ font-size: 1.3rem;
 .product-card {
     background: white;
     padding: 10px;
-    transition: 0.3s;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+   
 }
 
 .product-card:hover {
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+
 }
 
 .product-card img {
-    width: 100%;
-    height: 180px;
+    width: 180;
+    height: 290px;
     object-fit: contain;
+    transform: scale(1.1);
+    transition: transform 0.5s ease;
+    display: block;
+    
 }
 
 .sel-price {
@@ -476,7 +568,7 @@ margin: 30px 0px;
 
 /* img upore tas korle img boro hobe */
 .product:hover{
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+   box-shadow: 0px 4px 8px rgb(0, 0,0, 0.1);
 }
 
 .featured-collection {
